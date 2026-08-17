@@ -11,7 +11,7 @@ btn_apagar.addEventListener('click', (e) => {
         return
     }
 
-    fetch(`http://localhost:3000/produto/${codProduto}`,{
+    fetch(`${API_URL}/produto/${codProduto}`,{
         method: 'DELETE'
     })
     .then(res => res.json())

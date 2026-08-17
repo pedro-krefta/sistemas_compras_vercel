@@ -24,7 +24,7 @@ btn_cadastrar.addEventListener('click', (e) => {
         dataCompra: dataCompra,
     }
 
-    fetch('http://localhost:3000/compra', {
+    fetch(`${API_URL}/compra`,{
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

@@ -8,7 +8,7 @@ btn_consultar.addEventListener('click', (e) => {
     
     const codProduto = document.getElementById('codProduto').value
 
-    fetch(`http://localhost:3000/produto/${codProduto}`)
+    fetch(`${API_URL}/produto/${codProduto}`)
     .then(res => res.json())
     .then(dados => {
 

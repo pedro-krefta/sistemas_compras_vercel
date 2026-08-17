@@ -31,7 +31,7 @@ btn_atualizar.addEventListener('click', (e) => {
         estado: estado
     }
 
-    fetch(`http://localhost:3000/usuario/${codUsuario}`, {
+    fetch(`${API_URL}/usuario/${codUsuario}`, {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json'

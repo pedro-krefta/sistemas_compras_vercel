@@ -22,7 +22,7 @@ btn_atualizar.addEventListener('click', (e) => {
         preco: preco
     }
 
-    fetch(`http://localhost:3000/produto/${codProduto}`, {
+    fetch(`${API_URL}/produto/${codProduto}`, {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json'
