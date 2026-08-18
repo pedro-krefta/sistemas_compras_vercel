@@ -32,6 +32,7 @@ function criarTbody(dados) {
         corpo += `<td>R$ ${el.preco}</td>`
         corpo += `<td>${el.desconto}</td>`
         corpo += `<td>${el.qtdeEstoque}</td>`
+        corpo += `<td><img src="${el.imagem}" alt="${el.nome}"></td>`
         corpo += `</tr>`
     })
     corpo += `</tbody>`
@@ -48,6 +49,7 @@ function criarThead() {
                 <th>Preço</th>
                 <th>desconto</th>
                 <th>Qtd</th>
+                <th>foto</th>
             </tr>
         </thead>
     `

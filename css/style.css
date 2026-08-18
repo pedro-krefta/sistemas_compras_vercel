@@ -1,101 +1,288 @@
+/* =========================================================
+   RESET
+========================================================= */
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body{
-    background-color: SkyBlue;
-    font-family: 'Segoe UI', sans-serif;
+:root{
+    --bg-1: #0b0f19;
+    --bg-2: #131a2b;
+    --bg-3: #1c2740;
+    --azul-principal: #3b82f6;
+    --azul-escuro: #2563eb;
+    --roxo: #7c3aed;
+    --verde-hover: #22c55e;
+    --preto-suave: #0f0f12;
+    --branco: #f4f6fb;
+    --texto-sec: #9aa4bf;
+    --sombra: rgba(0, 0, 0, 0.55);
+    --vidro: rgba(255, 255, 255, 0.04);
+    --vidro-borda: rgba(255, 255, 255, 0.10);
 }
 
+body{
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 0%, rgba(59, 130, 246, 0.18), transparent 45%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--branco);
+}
+
+/* =========================================================
+   NAVEGAÇÃO
+========================================================= */
 nav{
     padding: 20px 10px;
     text-align: center;
     line-height: 2.2;
+    background-color: rgba(0, 0, 0, 0.25);
+    box-shadow: 0 2px 16px var(--sombra);
 }
 
 nav a{
     text-decoration: none;
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     font-family: 'Segoe UI', sans-serif;
-    color: white;
-    padding: 6px 12px;
+    color: var(--texto-sec);
+    padding: 8px 16px;
     display: inline-block;
+    border-radius: 14px;
+    transition: background-color 0.35s ease, color 0.25s ease, transform 0.2s ease;
 }
 
-a:hover{
-    background-color: rgb(108, 194, 68);
-    border-radius: 16px;
-    transition: background-color 0.4s ease, border-radius 0.4s ease;
+nav a:hover{
+    background-color: rgba(34, 197, 94, 0.15);
+    color: var(--verde-hover);
+    transform: translateY(-1px);
 }
 
+.titulo_menu{
+    color: var(--branco);
+    background: linear-gradient(135deg, var(--azul-principal), var(--roxo));
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+}
+
+nav hr{
+    margin-top: 16px;
+    border: 0;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.12);
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================================================
+   ESTRUTURA GERAL
+========================================================= */
 main, footer{
     text-align: center;
-    color: white;
+    color: var(--branco);
     padding: 40px 20px;
 }
 
 h1{
     font-size: 3rem;
     margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--branco), var(--texto-sec));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
 }
 
 h2{
-    font-size: 2rem;
-    font-weight: 500;
-}
-
-.titulo_menu{
-    color: rgb(2, 132, 253); 
-    font-family: 'Segoe UI', sans-serif;
-    font-size: 1.4rem; 
-    font-weight: bold;
-    display: inline-block;
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+    color: var(--branco);
 }
 
 hr {
     border: 0;
     height: 1px;
-    background-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.10);
     width: 80%;
-    margin: 0 auto;
+    margin: 24px auto;
 }
 
-/* CONTAINER GERENCIAL DOS GRÁFICOS */
+/* =========================================================
+   CARTÃO DE FORMULÁRIO
+========================================================= */
+form{
+    max-width: 460px;
+    margin: 20px auto;
+    padding: 32px 36px;
+    background: var(--vidro);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--vidro-borda);
+    border-radius: 20px;
+    box-shadow: 0 10px 34px var(--sombra);
+    text-align: left;
+}
+
+/* =========================================================
+   LABELS E CAMPOS
+========================================================= */
+label{
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--texto-sec);
+    margin-bottom: 6px;
+    margin-top: 18px;
+}
+
+label:first-of-type{
+    margin-top: 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+select,
+textarea{
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--branco);
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color: rgba(154, 164, 191, 0.55);
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color: var(--azul-principal);
+    background-color: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+input:not(:placeholder-shown):valid{
+    border-color: var(--verde-hover);
+}
+
+form br{
+    display: none;
+}
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+button,
+.btn_gerar{
+    background: linear-gradient(135deg, #17182a, var(--preto-suave));
+    color: var(--branco);
+    font-size: 1.05rem;
+    font-weight: bold;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 12px 26px;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover,
+.btn_gerar:hover{
+    border-color: var(--azul-principal);
+    transform: scale(1.03);
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.25);
+}
+
+button:active,
+.btn_gerar:active{
+    transform: scale(0.98);
+}
+
+#btn_carga_lote,
+.btn_destaque{
+    background: linear-gradient(135deg, var(--azul-principal), var(--roxo)) !important;
+    border-color: transparent;
+}
+
+#btn_carga_lote:hover,
+.btn_destaque:hover{
+    box-shadow: 0 8px 26px rgba(124, 58, 237, 0.35);
+}
+
+/* =========================================================
+   GRÁFICOS
+========================================================= */
 .container_grafico {
     width: 90%;
     max-width: 1100px;
     height: 600px;
     margin: 30px auto;
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: rgba(0, 0, 0, 0.35);
     padding: 25px;
     border-radius: 16px;
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--vidro-borda);
+    box-shadow: 0 10px 30px var(--sombra);
 }
 
-/* BOTÃO DE EMISSÃO DE RELATÓRIO PADRONIZADO */
-.btn_gerar {
-    background-color: black;
-    color: white;
-    font-size: 1.25rem;
-    font-weight: bold;
-    padding: 12px 24px;
-    border: 2px solid white;
-    border-radius: 16px;
-    cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s;
-}
-
-.btn_gerar:hover {
-    background-color: #1e1e1e;
-    transform: scale(1.03);
-}
-
-/* TEXTO DE RETORNO DO FRONT-END */
+/* =========================================================
+   RESPOSTA / FEEDBACK
+========================================================= */
 .resposta {
-    font-size: 1.5rem; /* Fonte ampliada */
-    font-weight: bold; /* Negrito */
-    color: white; /* Sempre texto branco puro */
+    display: inline-block;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--branco);
+    background: var(--vidro);
+    border: 1px solid var(--vidro-borda);
+    padding: 12px 24px;
+    border-radius: 14px;
     margin: 15px auto;
+}
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+@media (max-width: 600px){
+    form{
+        padding: 24px 20px;
+        margin: 16px 12px;
+    }
+
+    nav a{
+        display: inline-block;
+        margin: 4px 2px;
+    }
+
+    h1{
+        font-size: 2.2rem;
+    }
+
+    h2{
+        font-size: 1.5rem;
+    }
 }

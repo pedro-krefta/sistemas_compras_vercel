@@ -75,6 +75,7 @@ function criarTbody(dadosArr) {
         corpo += `<td>R$ ${el.preco}</td>`
         corpo += `<td>${el.desconto}</td>`
         corpo += `<td>${el.qtdeEstoque}</td>`
+        corpo += `<td><img src="${el.imagem}" alt="${el.nome}"></td>`
         corpo += `</tr>`
     })
     corpo += `</tbody>`
